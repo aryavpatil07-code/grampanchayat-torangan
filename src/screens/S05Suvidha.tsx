@@ -1,5 +1,5 @@
 import { Building2, CheckCircle2, XCircle, LayoutGrid } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { StatCard, YesNo, toDeva } from "../components/ui";
 import { useSlice, setSlice } from "../lib/store";
@@ -34,12 +34,12 @@ export function S05Suvidha() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title="गावात असलेल्या सुविधा" />
+      <ModuleHeader icon={nav.icon} num="५" title="गावात असलेल्या सुविधा" titleEn="Village Facilities & Amenities" subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · गाव सुविधा व सोयी नोंदवही" status="स्वतंत्र डेटा संचय" statusEn="Isolated Storage" />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-        <StatCard label="एकूण सुविधा" value={toDeva(rows.length)} icon={<LayoutGrid className="h-5 w-5" />} />
-        <StatCard label="उपलब्ध - होय" value={toDeva(yes)} icon={<CheckCircle2 className="h-5 w-5" />} />
-        <StatCard label="उपलब्ध नाही - नाही" value={toDeva(no)} tone="danger" icon={<XCircle className="h-5 w-5" />} />
+        <StatCard label="एकूण सुविधा" labelEn="Total Facilities" value={toDeva(rows.length)} icon={<LayoutGrid className="h-5 w-5" />} />
+        <StatCard label="एकूण उपलब्ध - होय" labelEn="Available - Yes" value={toDeva(yes)} icon={<CheckCircle2 className="h-5 w-5" />} />
+        <StatCard label="उपलब्ध नाही - नाही" labelEn="Unavailable - No" value={toDeva(no)} tone="danger" icon={<XCircle className="h-5 w-5" />} />
       </div>
 
       <CrudTable<VillageFacilityRow>

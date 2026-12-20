@@ -1,5 +1,5 @@
 import { PiggyBank, Users2, Landmark, Wallet } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { StatCard, Badge, toDeva } from "../components/ui";
 import { rupeesDeva } from "../lib/format";
@@ -47,7 +47,7 @@ export function S09Bachatgat() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title="गावातील बचत गट" />
+      <ModuleHeader icon={nav.icon} num="९" title="गावातील बचत गट" titleEn="Gaavatil Bachatgat" subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · महिला व स्वयंसहायता बचत गट नोंदवही" />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
         <StatCard label="एकूण बचत गट" value={toDeva(rows.length)} sub="महिला व स्वयंसहायता गट" icon={<PiggyBank className="h-5 w-5" />} />

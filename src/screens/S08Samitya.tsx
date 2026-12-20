@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Landmark, Users2, CheckCircle2, UserCheck, Plus, Trash2, Pencil } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { StatCard, Badge, toDeva, Modal, FormFields, useConfirm } from "../components/ui";
 import { useSlice, updateSlice, uid } from "../lib/store";
@@ -36,7 +36,7 @@ export function S08Samitya() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title="ग्रामपंचायत सर्व समित्या व गट" />
+      <ModuleHeader icon={nav.icon} num="८" title="ग्रामपंचायत सर्व समित्या व गट" titleEn="All Samitis & Groups" subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · समित्या, गट व सदस्य नोंदवही" />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
         <StatCard label="एकूण समित्या / गट" value={toDeva(data.committees.length)} sub="ग्रामपंचायत व महिला गट" icon={<Landmark className="h-5 w-5" />} />

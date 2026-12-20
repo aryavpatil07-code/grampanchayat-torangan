@@ -3,6 +3,28 @@
 
 export const VILLAGES = ["तोरंगण", "मेटकवरा", "हेडपाडा"] as const;
 
+// Government scheme master list (योजना)
+export const SCHEMES = [
+  "पीएम-किसान सन्मान निधी",
+  "मुख्यमंत्री माझी लाडकी बहीण योजना",
+  "प्रधानमंत्री आवास (घरकुल) योजना",
+  "महात्मा ज्योतिराव फुले जन आरोग्य योजना",
+  "पीक विमा योजना",
+  "संजय गांधी निराधार अनुदान योजना",
+] as const;
+
+export const RELATIONS = [
+  "कुटुंब प्रमुख",
+  "पत्नी",
+  "मुलगा",
+  "मुलगी",
+  "आई",
+  "वडील",
+  "भाऊ",
+  "बहीण",
+  "इतर",
+] as const;
+
 export interface AppData {
   // Section 1 — ग्रामपंचायत नोंदवही
   nondvahi: FamilyRow[];
@@ -20,6 +42,9 @@ export interface AppData {
     staff: AnganwadiStaff[];
     children: ChildRow[];
     facilities: Facility[];
+    teachers: ClassTeacher[];
+    matrix: ClassCount[];
+    schoolFacilities: Facility[];
   };
   // Section 4 — आरोग्य उपकेंद्र
   aarogya: {
@@ -42,16 +67,29 @@ export interface AppData {
   karVasuli: TaxRow[];
 }
 
+export interface SchemeBenefit {
+  id: string;
+  name: string;
+  year: string;
+  detail: string;
+}
+export interface Member {
+  id: string;
+  name: string;
+  relation: string;
+  gender: "पुरुष" | "स्त्री";
+  age: number;
+  mobile: string;
+  schemes: SchemeBenefit[];
+}
 export interface FamilyRow {
   id: string;
   kutumbNo: string;
   milkatNo: string;
   pramukh: string;
   prabhag: string;
-  male: number;
-  female: number;
-  members: number;
   mobile: string;
+  members: Member[];
 }
 export interface CropRow {
   id: string;
@@ -81,6 +119,21 @@ export interface ChildRow {
   age: string;
   weight: string;
   height: string;
+}
+export interface ClassTeacher {
+  id: string;
+  cls: string;
+  clsEn: string;
+  name: string;
+  mobile: string;
+  photo?: string;
+}
+export interface ClassCount {
+  id: string;
+  cls: string;
+  clsEn: string;
+  boys: number;
+  girls: number;
 }
 export interface Facility {
   id: string;
@@ -185,10 +238,68 @@ export interface TaxRow {
 
 export const SEED: AppData = {
   nondvahi: [
-    { id: "f1", kutumbNo: "KUT-101", milkatNo: "MIL-042", pramukh: "रामेश्वर तुकाराम गावित", prabhag: "प्रभाग २ · अनु. जमाती", male: 3, female: 2, members: 5, mobile: "9823011402" },
-    { id: "f2", kutumbNo: "KUT-102", milkatNo: "MIL-019", pramukh: "गणेश भीमराव भोये", prabhag: "प्रभाग ५ · ओबीसी", male: 1, female: 2, members: 3, mobile: "9422108734" },
-    { id: "f3", kutumbNo: "KUT-103", milkatNo: "MIL-087", pramukh: "वंदना सुधाकरराव कुलकर्णी", prabhag: "प्रभाग ३ · खुला", male: 2, female: 1, members: 3, mobile: "9765403311" },
-    { id: "f4", kutumbNo: "KUT-104", milkatNo: "MIL-114", pramukh: "मारुती सोमा महाले", prabhag: "प्रभाग ४ · अनु. जमाती", male: 1, female: 3, members: 4, mobile: "9921847760" },
+    {
+      id: "f1", kutumbNo: "KUT-101", milkatNo: "MIL-042", pramukh: "रामेश्वर तुकाराम गावित",
+      prabhag: "प्रभाग २ · अनु. जमाती", mobile: "9823011402",
+      members: [
+        { id: "m1", name: "रामेश्वर तुकाराम गावित", relation: "कुटुंब प्रमुख", gender: "पुरुष", age: 48, mobile: "9823011402", schemes: [
+          { id: "s1", name: "पीएम-किसान सन्मान निधी", year: "2024", detail: "रु. ६,०००/वर्ष (३ हप्ते)" },
+          { id: "s2", name: "पीक विमा योजना", year: "2023", detail: "रु. १८,४०० खरीप नुकसान भरपाई" },
+        ]},
+        { id: "m2", name: "सुनिता रामेश्वर गावित", relation: "पत्नी", gender: "स्त्री", age: 43, mobile: "9823011409", schemes: [
+          { id: "s3", name: "मुख्यमंत्री माझी लाडकी बहीण योजना", year: "2024", detail: "दरमहा रु. १,५०० डीबीटी सुरू" },
+        ]},
+        { id: "m3", name: "प्रतिक रामेश्वर गावित", relation: "मुलगा", gender: "पुरुष", age: 21, mobile: "9175422018", schemes: [
+          { id: "s4", name: "महात्मा ज्योतिराव फुले जन आरोग्य योजना", year: "2024", detail: "कौटुंबिक आरोग्य कार्ड संलग्न" },
+        ]},
+        { id: "m4", name: "वैष्णवी रामेश्वर गावित", relation: "मुलगी", gender: "स्त्री", age: 18, mobile: "9175422019", schemes: [] },
+        { id: "m5", name: "शांताबाई तुकाराम गावित", relation: "आई", gender: "स्त्री", age: 72, mobile: "", schemes: [
+          { id: "s5", name: "संजय गांधी निराधार अनुदान योजना", year: "2022", detail: "दरमहा रु. १,५०० पेन्शन" },
+        ]},
+      ],
+    },
+    {
+      id: "f2", kutumbNo: "KUT-102", milkatNo: "MIL-019", pramukh: "गणेश भीमराव भोये",
+      prabhag: "प्रभाग १ · ओबीसी", mobile: "9422108734",
+      members: [
+        { id: "m6", name: "गणेश भीमराव भोये", relation: "कुटुंब प्रमुख", gender: "पुरुष", age: 45, mobile: "9422108734", schemes: [
+          { id: "s6", name: "पीएम-किसान सन्मान निधी", year: "2024", detail: "रु. ६,०००/वर्ष (३ हप्ते)" },
+        ]},
+        { id: "m7", name: "सविता गणेश भोये", relation: "पत्नी", gender: "स्त्री", age: 40, mobile: "9422108735", schemes: [
+          { id: "s7", name: "मुख्यमंत्री माझी लाडकी बहीण योजना", year: "2024", detail: "दरमहा रु. १,५०० डीबीटी सुरू" },
+        ]},
+        { id: "m8", name: "रोहित गणेश भोये", relation: "मुलगा", gender: "पुरुष", age: 15, mobile: "", schemes: [] },
+      ],
+    },
+    {
+      id: "f3", kutumbNo: "KUT-103", milkatNo: "MIL-087", pramukh: "वंदना सुधाकरराव कुलकर्णी",
+      prabhag: "प्रभाग ३ · खुला", mobile: "9765403311",
+      members: [
+        { id: "m9", name: "वंदना सुधाकरराव कुलकर्णी", relation: "कुटुंब प्रमुख", gender: "स्त्री", age: 50, mobile: "9765403311", schemes: [
+          { id: "s8", name: "संजय गांधी निराधार अनुदान योजना", year: "2023", detail: "दरमहा रु. १,५०० पेन्शन" },
+        ]},
+        { id: "m10", name: "अजय सुधाकर कुलकर्णी", relation: "मुलगा", gender: "पुरुष", age: 22, mobile: "9765403312", schemes: [] },
+        { id: "m11", name: "स्नेहा सुधाकर कुलकर्णी", relation: "मुलगी", gender: "स्त्री", age: 19, mobile: "9765403313", schemes: [
+          { id: "s9", name: "मुख्यमंत्री माझी लाडकी बहीण योजना", year: "2024", detail: "दरमहा रु. १,५०० डीबीटी सुरू" },
+        ]},
+      ],
+    },
+    {
+      id: "f4", kutumbNo: "KUT-104", milkatNo: "MIL-114", pramukh: "मारुती सोमा महाले",
+      prabhag: "प्रभाग ४ · अनु. जमाती", mobile: "9921847760",
+      members: [
+        { id: "m12", name: "मारुती सोमा महाले", relation: "कुटुंब प्रमुख", gender: "पुरुष", age: 52, mobile: "9921847760", schemes: [
+          { id: "s10", name: "पीएम-किसान सन्मान निधी", year: "2024", detail: "रु. ६,०००/वर्ष (३ हप्ते)" },
+        ]},
+        { id: "m13", name: "लता मारुती महाले", relation: "पत्नी", gender: "स्त्री", age: 46, mobile: "9921847761", schemes: [
+          { id: "s11", name: "मुख्यमंत्री माझी लाडकी बहीण योजना", year: "2024", detail: "दरमहा रु. १,५०० डीबीटी सुरू" },
+        ]},
+        { id: "m14", name: "सागर मारुती महाले", relation: "मुलगा", gender: "पुरुष", age: 20, mobile: "9921847762", schemes: [] },
+        { id: "m15", name: "पूजा मारुती महाले", relation: "मुलगी", gender: "स्त्री", age: 17, mobile: "", schemes: [
+          { id: "s12", name: "महात्मा ज्योतिराव फुले जन आरोग्य योजना", year: "2024", detail: "कौटुंबिक आरोग्य कार्ड संलग्न" },
+        ]},
+      ],
+    },
   ],
   bhogolik: {
     totalArea: 1450,
@@ -238,8 +349,32 @@ export const SEED: AppData = {
       { id: "ch6", name: "आर्या बाबू ठाकरे", age: "3 वर्षे", weight: "12.7 kg", height: "91 cm" },
     ],
     facilities: [
-      { id: "af1", name: "पिण्याचे पाणी सुविधा", available: "होय" },
-      { id: "af2", name: "शौचालय सुविधा", available: "होय" },
+      { id: "af1", name: "पिण्याचे पाणी पुरवठा (Panipuravtha / Water Supply)", available: "होय" },
+      { id: "af2", name: "शौचालय सुविधा (Shouchalay / Toilet Facility)", available: "होय" },
+    ],
+    teachers: [
+      { id: "ct1", cls: "इयत्ता १ ली", clsEn: "Class 1", name: "सौ. वैशाली सुरेश जाधव", mobile: "9823110051" },
+      { id: "ct2", cls: "इयत्ता २ री", clsEn: "Class 2", name: "श्री. महेश बाळू सोनवणे", mobile: "9823110052" },
+      { id: "ct3", cls: "इयत्ता ३ री", clsEn: "Class 3", name: "सौ. पूजा प्रवीण निकम", mobile: "9823110053" },
+      { id: "ct4", cls: "इयत्ता ४ थी", clsEn: "Class 4", name: "श्री. संतोष दत्तात्रय शिंदे", mobile: "9823110054" },
+      { id: "ct5", cls: "इयत्ता ५ वी", clsEn: "Class 5", name: "सौ. नीता विशाल मोरे", mobile: "9823110055" },
+      { id: "ct6", cls: "इयत्ता ६ वी", clsEn: "Class 6", name: "श्री. अमोल राजेंद्र भोसले", mobile: "9823110056" },
+      { id: "ct7", cls: "इयत्ता ७ वी", clsEn: "Class 7", name: "श्री. किरण लक्ष्मण वाघ", mobile: "9823110057" },
+    ],
+    matrix: [
+      { id: "mx1", cls: "इयत्ता १ ली", clsEn: "Class 1", boys: 14, girls: 12 },
+      { id: "mx2", cls: "इयत्ता २ री", clsEn: "Class 2", boys: 16, girls: 15 },
+      { id: "mx3", cls: "इयत्ता ३ री", clsEn: "Class 3", boys: 13, girls: 14 },
+      { id: "mx4", cls: "इयत्ता ४ थी", clsEn: "Class 4", boys: 18, girls: 16 },
+      { id: "mx5", cls: "इयत्ता ५ वी", clsEn: "Class 5", boys: 15, girls: 17 },
+      { id: "mx6", cls: "इयत्ता ६ वी", clsEn: "Class 6", boys: 14, girls: 13 },
+      { id: "mx7", cls: "इयत्ता ७ वी", clsEn: "Class 7", boys: 12, girls: 15 },
+    ],
+    schoolFacilities: [
+      { id: "sf1", name: "पिण्याचे पाणी पुरवठा (Panipuravtha / Drinking Water Supply)", available: "होय" },
+      { id: "sf2", name: "शौचालय सुविधा (Shouchalay / Toilets)", available: "होय" },
+      { id: "sf3", name: "शालेय पोषण आहार (Mid-day Meal Kitchen)", available: "होय" },
+      { id: "sf4", name: "वीज पुरवठा (Electricity Supply)", available: "होय" },
     ],
   },
   aarogya: {

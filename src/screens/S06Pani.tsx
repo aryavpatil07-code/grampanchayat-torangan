@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Droplets, Zap, Gauge, Sun, MapPin } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
-import { StatCard, Segmented, Badge, YesNo, toDeva } from "../components/ui";
+import { StatCard, Badge, YesNo, toDeva } from "../components/ui";
 import { useSlice, updateSlice } from "../lib/store";
 import type { WaterRow } from "../lib/seed";
 import { NAV } from "../lib/nav";
@@ -44,17 +44,15 @@ export function S06Pani() {
 
   return (
     <div>
-      <ScreenHeader
+      <ModuleHeader
         icon={nav.icon}
-        num={nav.num}
+        num="६"
         title="नळ पाणी पुरवठा योजना"
-        tabs={
-          <Segmented
-            active={v}
-            onChange={setV}
-            tabs={villages.map((name) => ({ id: name, label: name, icon: <MapPin className="h-4 w-4" /> }))}
-          />
-        }
+        titleEn="Nal Pani Puravtha Yojana"
+        subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · पाडानिहाय नळ, पंप व मीटर जोडणी नोंद"
+        active={v}
+        onTab={setV}
+        tabs={villages.map((name) => ({ id: name, mr: name, icon: MapPin }))}
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">

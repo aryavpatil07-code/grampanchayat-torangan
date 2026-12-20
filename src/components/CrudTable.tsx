@@ -4,6 +4,7 @@ import {
   SectionTitle,
   SearchBox,
   RowActions,
+  Pager,
   Modal,
   FormFields,
   useConfirm,
@@ -14,7 +15,8 @@ import { uid } from "../lib/store";
 
 export type Col<T> = {
   key: string;
-  header: string;
+  header: React.ReactNode;
+  excelHeader?: string;
   align?: "left" | "right" | "center";
   width?: string;
   mono?: boolean;
@@ -37,6 +39,10 @@ export function CrudTable<T extends { id: string }>({
   numbered = true,
   extraActions,
   footerNote,
+  pageSize,
+  editLabel,
+  delLabel,
+  showTemplate,
 }: {
   index?: string;
   title: React.ReactNode;
@@ -52,9 +58,14 @@ export function CrudTable<T extends { id: string }>({
   numbered?: boolean;
   extraActions?: React.ReactNode;
   footerNote?: React.ReactNode;
+  pageSize?: number;
+  editLabel?: string;
+  delLabel?: string;
+  showTemplate?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<T | null>(null);
   const [draft, setDraft] = useState<Record<string, any>>({});
   const { confirm, node: confirmNode } = useConfirm();
@@ -66,6 +77,10 @@ export function CrudTable<T extends { id: string }>({
       searchKeys.some((k) => String(r[k] ?? "").toLowerCase().includes(q))
     );
   }, [rows, query, searchKeys]);
+
+  const pages = pageSize ? Math.max(1, Math.ceil(filtered.length / pageSize)) : 1;
+  const pageRows = pageSize ? filtered.slice((page - 1) * pageSize, page * pageSize) : filtered;
+  const offset = pageSize ? (page - 1) * pageSize : 0;
 
   function updateRow(id: string, patch: Partial<T>) {
     onChange(rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -97,7 +112,7 @@ export function CrudTable<T extends { id: string }>({
 
   const excelCols = columns
     .filter((c) => c.excel !== false)
-    .map((c) => ({ key: c.key, header: c.header }));
+    .map((c) => ({ key: c.key, header: c.excelHeader ?? c.key }));
 
   return (
     <div className="card p-4 sm:p-5">
@@ -122,6 +137,7 @@ export function CrudTable<T extends { id: string }>({
                 onChange([...rows, ...mapped]);
               }}
               compact
+              showTemplate={showTemplate}
             />
           )}
           <button className="btn-primary" onClick={openAdd}>
@@ -151,9 +167,9 @@ export function CrudTable<T extends { id: string }>({
                 </td>
               </tr>
             )}
-            {filtered.map((r, i) => (
+            {pageRows.map((r, i) => (
               <tr key={r.id} className="hover:bg-brand-50/40">
-                {numbered && <td className="td text-ink-400">{i + 1}</td>}
+                {numbered && <td className="td text-ink-400">{offset + i + 1}</td>}
                 {columns.map((c) => (
                   <td
                     key={c.key}
@@ -167,6 +183,8 @@ export function CrudTable<T extends { id: string }>({
                 ))}
                 <td className="td">
                   <RowActions
+                    editLabel={editLabel}
+                    delLabel={delLabel}
                     onEdit={() => openEdit(r)}
                     onDelete={() =>
                       confirm("ही नोंद काढायची?", () => onChange(rows.filter((x) => x.id !== r.id)))
@@ -179,7 +197,11 @@ export function CrudTable<T extends { id: string }>({
         </table>
       </div>
 
-      {footerNote && <div className="mt-3 text-[12px] text-ink-400">{footerNote}</div>}
+      {pageSize && filtered.length > pageSize ? (
+        <Pager page={page} pages={pages} onPage={setPage} total={filtered.length} tag={tableTag} />
+      ) : (
+        footerNote && <div className="mt-3 text-[12px] text-ink-400">{footerNote}</div>
+      )}
 
       <Modal
         open={open}

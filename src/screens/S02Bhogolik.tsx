@@ -12,9 +12,17 @@ import {
   Cell,
   Legend,
 } from "recharts";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { StatCard, SectionTitle, Badge, toDeva } from "../components/ui";
+
+const LAND_EN: Record<string, string> = {
+  बागायती: "Bagayti (Irrigated)",
+  जिरायती: "Jirayti (Rain-fed)",
+  गायरान: "Gairan (Grazing)",
+  गावठाण: "Gavthan (Settlement)",
+  "वन-जमीन": "Van-Jamin (Forest)",
+};
 import { useSlice, updateSlice } from "../lib/store";
 import type { CropRow, FarmerRow } from "../lib/seed";
 import { NAV } from "../lib/nav";
@@ -41,40 +49,36 @@ export function S02Bhogolik() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title={nav.title} />
+      <ModuleHeader icon={nav.icon} num="२" title="भौगोलिक क्षेत्र" titleEn="Bhogolik Kshetra" subtitle="स्वतंत्र भौगोलिक क्षेत्रफळ व जमीन वापर नोंदवही" />
 
       {/* Total + land use cards */}
       <div className="card p-5 mb-4 flex items-center gap-4">
-        <div className="h-12 w-12 rounded-xl bg-brand-600 text-white grid place-items-center">
+        <div className="h-12 w-12 rounded-xl bg-brand-800 text-white grid place-items-center">
           <Mountain className="h-6 w-6" />
         </div>
         <div>
-          <div className="text-[13px] text-ink-500">एकूण भौगोलिक क्षेत्रफळ</div>
-          <div className="text-[30px] font-bold text-brand-700 tnum leading-none mt-1">{toDeva(total.toLocaleString("en-IN"))} <span className="text-base font-semibold text-ink-500">हेक्टर</span></div>
+          <div className="text-[13px] text-ink-500">तोरंगण (त्र्यंबक) — एकूण भौगोलिक क्षेत्रफळ <span className="text-ink-400">(Total Ekun Kshetraphal)</span></div>
+          <div className="text-[30px] font-bold text-brand-800 tnum leading-none mt-1">{toDeva(total.toLocaleString("en-IN"))} <span className="text-base font-semibold text-ink-500">हेक्टर (Hectares)</span></div>
         </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-5">
-        {data.landUse.map((l, i) => {
-          const Icon = landIcons[i % landIcons.length];
-          const pct = ((l.area / total) * 100).toFixed(1);
-          return (
-            <StatCard
-              key={l.name}
-              label={`${l.name} क्षेत्रफळ`}
-              value={toDeva(l.area)}
-              sub={`${toDeva(pct)}% · हेक्टर`}
-              icon={<Icon className="h-5 w-5" />}
-              accent={l.color}
-            />
-          );
-        })}
+        {data.landUse.map((l) => (
+          <StatCard
+            key={l.name}
+            label={`${l.name} क्षेत्रफळ`}
+            labelEn={LAND_EN[l.name]}
+            value={`${toDeva(l.area)} हे.`}
+            pct={(l.area / total) * 100}
+            accent={l.color}
+          />
+        ))}
       </div>
 
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-4 mb-5">
         <div className="card p-5">
-          <SectionTitle>जमीन वापराचे क्षेत्रफळ तुलना (हेक्टर)</SectionTitle>
+          <SectionTitle desc="बागायती, जिरायती, गायरान, गावठाण व वन-जमीन वितरण">जमीन वर्गवारी क्षेत्रफळ तुलना (हेक्टर / Hectares)</SectionTitle>
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.landUse} margin={{ top: 8, right: 8, bottom: 4, left: -16 }}>
@@ -82,7 +86,7 @@ export function S02Bhogolik() {
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#5b6b62" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: "#7b8a81" }} axisLine={false} tickLine={false} />
                 <Tooltip cursor={{ fill: "#f0faf3" }} contentStyle={{ borderRadius: 10, border: "1px solid #e6ece8", fontSize: 13 }} />
-                <Bar dataKey="area" radius={[6, 6, 0, 0]}>
+                <Bar dataKey="area" radius={[6, 6, 0, 0]} isAnimationActive={false}>
                   {data.landUse.map((l) => (
                     <Cell key={l.name} fill={l.color} />
                   ))}
@@ -92,11 +96,11 @@ export function S02Bhogolik() {
           </div>
         </div>
         <div className="card p-5">
-          <SectionTitle>क्षेत्रफळ प्रमाण</SectionTitle>
+          <SectionTitle desc="एकूण भौगोलिक क्षेत्रातील प्रत्येक प्रकारचा वाटा">टक्केवारी प्रमाण (Land Mass %)</SectionTitle>
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={data.landUse} dataKey="area" nameKey="name" innerRadius={62} outerRadius={95} paddingAngle={2} stroke="none">
+                <Pie data={data.landUse} dataKey="area" nameKey="name" innerRadius={62} outerRadius={95} paddingAngle={2} stroke="none" isAnimationActive={false}>
                   {data.landUse.map((l) => (
                     <Cell key={l.name} fill={l.color} />
                   ))}
@@ -112,7 +116,7 @@ export function S02Bhogolik() {
       {/* Crop tables */}
       <div className="grid lg:grid-cols-2 gap-4 mb-5">
         <CrudTable<CropRow>
-          title="बागायती पिके"
+          title="बागायती पिके (Bagayti Lands)"
           tableTag="bagayati_crops"
           numbered={false}
           columns={cropCols}
@@ -128,7 +132,7 @@ export function S02Bhogolik() {
           ]}
         />
         <CrudTable<CropRow>
-          title="जिरायती पिके"
+          title="जिरायती पिके (Jirayti Lands)"
           tableTag="jirayati_crops"
           numbered={false}
           columns={cropCols}
@@ -147,14 +151,14 @@ export function S02Bhogolik() {
 
       {/* Farmers */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
-        <StatCard label="एकूण शेतकरी संख्या" value={toDeva(data.farmersMale.length + data.farmersFemale.length)} icon={<Users className="h-5 w-5" />} />
-        <StatCard label="पुरुष शेतकरी संख्या" value={toDeva(data.farmersMale.length)} icon={<User className="h-5 w-5" />} />
-        <StatCard label="महिला शेतकरी संख्या" value={toDeva(data.farmersFemale.length)} icon={<UserRound className="h-5 w-5" />} accent="#b45bb0" />
+        <StatCard label="एकूण शेतकरी संख्या" labelEn="Total Farmers" value={toDeva(data.farmersMale.length + data.farmersFemale.length)} icon={<Users className="h-5 w-5" />} />
+        <StatCard label="पुरुष शेतकरी संख्या" labelEn="Male Farmers" value={toDeva(data.farmersMale.length)} icon={<User className="h-5 w-5" />} />
+        <StatCard label="महिला शेतकरी संख्या" labelEn="Female Farmers" value={toDeva(data.farmersFemale.length)} icon={<UserRound className="h-5 w-5" />} accent="#a3458f" />
       </div>
 
       <div className="space-y-4">
         <CrudTable<FarmerRow>
-          title="पुरुष शेतकरी यादी"
+          title="पुरुष शेतकरी यादी (Male Farmers List)"
           tableTag="farmers_male"
           columns={farmerCols}
           rows={data.farmersMale}
@@ -166,7 +170,7 @@ export function S02Bhogolik() {
           formFields={farmerForm}
         />
         <CrudTable<FarmerRow>
-          title="महिला शेतकरी यादी"
+          title="महिला शेतकरी यादी (Female Farmers List)"
           tableTag="farmers_female"
           columns={farmerCols}
           rows={data.farmersFemale}

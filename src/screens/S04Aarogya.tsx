@@ -1,5 +1,5 @@
 import { HeartPulse, Pill, Activity, Download } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { SectionTitle, YesNo, toDeva } from "../components/ui";
 import { PhotoUpload } from "../components/PhotoUpload";
@@ -37,11 +37,11 @@ export function S04Aarogya() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title="आरोग्य विभाग : आरोग्य उपकेंद्र" />
+      <ModuleHeader icon={nav.icon} num="४" title="आरोग्य विभाग: आरोग्य उपकेंद्र" titleEn="Aarogya Upakendra" subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · स्वतंत्र आरोग्य उपकेंद्र व्यवस्थापन प्रणाली" status="स्वतंत्र डेटा संचय" statusEn="Isolated Health Schema" />
 
       <CrudTable<HealthStaff>
         index="१."
-        title="कर्मचारी माहिती — आरोग्य उपकेंद्र"
+        title={<>कर्मचारी माहिती — आरोग्य उपकेंद्र <span className="text-ink-400 font-normal">(Karmachari Information)</span></>}
         tableTag="upakendra_staff_table"
         columns={staffCols}
         rows={data.staff}
@@ -49,6 +49,9 @@ export function S04Aarogya() {
         excelBase="upakendra_staff"
         searchKeys={["name", "post", "mobile"]}
         addLabel="नवीन कर्मचारी जोडा"
+        editLabel="बदला"
+        delLabel="हटवा"
+        pageSize={6}
         footerNote={`एकूण ${toDeva(data.staff.length)} कर्मचारी`}
         defaults={{ name: "", post: "", postColor: "#2f9d59", mobile: "" }}
         formFields={[

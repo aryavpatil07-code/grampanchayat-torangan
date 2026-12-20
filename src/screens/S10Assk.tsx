@@ -1,5 +1,5 @@
 import { BadgeCheck, LayoutGrid, CheckCircle2, Users, FileText, MapPin, Phone, Hash } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { StatCard, Badge, YesNo, toDeva } from "../components/ui";
 import { PhotoUpload } from "../components/PhotoUpload";
@@ -40,7 +40,7 @@ export function S10Assk() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title="आपले सरकार सेवा केंद्र — सर्व सुविधा" />
+      <ModuleHeader icon={nav.icon} num="१०" title="आपले सरकार सेवा केंद्र — सर्व सुविधा" titleEn="Aaple Sarkar Seva Kendra" subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · CSC / ASSK सेवा व चालक नोंदवही" />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
         <StatCard label="एकूण सुविधा" value={toDeva(data.services.length)} icon={<LayoutGrid className="h-5 w-5" />} />

@@ -2,41 +2,70 @@ import React, { useEffect, useRef, useState } from "react";
 import { X, Search, Check, Pencil, Trash2 } from "lucide-react";
 import { toDeva } from "../lib/format";
 
+/* --------------------------- Bilingual label --------------------------- */
+export function Bil({
+  mr,
+  en,
+  className = "",
+  enClass = "text-ink-400 font-normal",
+}: {
+  mr: React.ReactNode;
+  en?: string;
+  className?: string;
+  enClass?: string;
+}) {
+  return (
+    <span className={className}>
+      {mr}
+      {en && <span className={`ml-1 ${enClass}`}>({en})</span>}
+    </span>
+  );
+}
+
 /* ------------------------------ Stat card ------------------------------ */
 export function StatCard({
   label,
+  labelEn,
   value,
   sub,
   icon,
-  accent = "#1f7d44",
+  accent = "#1c6f3f",
   tone = "default",
+  pct,
 }: {
   label: string;
+  labelEn?: string;
   value: React.ReactNode;
   sub?: string;
   icon?: React.ReactNode;
   accent?: string;
   tone?: "default" | "warn" | "danger";
+  pct?: number;
 }) {
-  const bg =
-    tone === "danger" ? "#fef2f2" : tone === "warn" ? "#fffbeb" : "#f0faf3";
-  const fg =
-    tone === "danger" ? "#b91c1c" : tone === "warn" ? "#b45309" : accent;
+  const bg = tone === "danger" ? "#fef2f2" : tone === "warn" ? "#fffbeb" : "#edf6ef";
+  const fg = tone === "danger" ? "#b91c1c" : tone === "warn" ? "#b45309" : accent;
   return (
-    <div className="card p-4 flex items-start justify-between gap-3">
-      <div className="min-w-0">
-        <div className="text-[12.5px] font-medium text-ink-500 truncate">{label}</div>
-        <div className="mt-1.5 text-[26px] leading-none font-bold tnum" style={{ color: fg }}>
-          {value}
+    <div className="card p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-[13px] font-semibold text-ink-700 truncate">{label}</div>
+          {labelEn && <div className="text-[11px] text-ink-400 truncate">{labelEn}</div>}
         </div>
-        {sub && <div className="mt-2 text-[11.5px] text-ink-400 truncate">{sub}</div>}
+        {pct != null ? (
+          <span className="chip bg-brand-100 text-brand-700 shrink-0">{toDeva(pct.toFixed(1))}%</span>
+        ) : icon ? (
+          <div className="shrink-0 h-11 w-11 rounded-xl grid place-items-center" style={{ background: bg, color: fg }}>
+            {icon}
+          </div>
+        ) : null}
       </div>
-      {icon && (
-        <div
-          className="shrink-0 h-11 w-11 rounded-xl grid place-items-center"
-          style={{ background: bg, color: fg }}
-        >
-          {icon}
+      <div className="mt-2 text-[26px] leading-none font-bold tnum" style={{ color: fg }}>
+        {value}
+      </div>
+      {sub && <div className="mt-2 text-[11.5px] text-ink-400 truncate">{sub}</div>}
+      {pct != null && (
+        <div className="mt-2.5 h-1.5 rounded-full bg-brand-50 overflow-hidden">
+          <div className="h-full rounded-full" style={{ width: `${Math.min(100, pct)}%`, background: accent }} />
         </div>
       )}
     </div>
@@ -121,24 +150,29 @@ export function SectionTitle({
   children,
   tableTag,
   right,
+  desc,
 }: {
   index?: string;
   children: React.ReactNode;
   tableTag?: string;
   right?: React.ReactNode;
+  desc?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
-      <h2 className="text-[15px] font-semibold text-ink-900 flex items-center gap-2">
-        {index && <span className="text-brand-600">{index}</span>}
-        {children}
-        {tableTag && (
-          <span className="font-mono text-[11px] font-normal text-ink-400 bg-canvas border border-line rounded px-1.5 py-0.5">
-            {tableTag}
-          </span>
-        )}
-      </h2>
-      {right}
+    <div className="mb-3">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <h2 className="text-[15px] font-semibold text-ink-900 flex items-center gap-2 flex-wrap">
+          {index && <span className="text-brand-700">{index}</span>}
+          {children}
+          {tableTag && (
+            <span className="font-mono text-[11px] font-normal text-ink-400 bg-canvas border border-line rounded px-1.5 py-0.5">
+              {tableTag}
+            </span>
+          )}
+        </h2>
+        {right}
+      </div>
+      {desc && <p className="text-[12px] text-ink-400 mt-1">{desc}</p>}
     </div>
   );
 }
@@ -260,30 +294,76 @@ export function FormFields({
 export function RowActions({
   onEdit,
   onDelete,
+  editLabel = "संपादित",
+  delLabel = "काढा",
+  icons,
 }: {
   onEdit?: () => void;
   onDelete?: () => void;
+  editLabel?: string;
+  delLabel?: string;
+  icons?: boolean;
 }) {
+  if (icons) {
+    return (
+      <div className="flex items-center gap-1 justify-end">
+        {onEdit && (
+          <button onClick={onEdit} title="संपादित करा" className="p-1.5 rounded-lg text-ink-500 hover:bg-brand-50 hover:text-brand-700">
+            <Pencil className="h-4 w-4" />
+          </button>
+        )}
+        {onDelete && (
+          <button onClick={onDelete} title="काढा" className="p-1.5 rounded-lg text-ink-500 hover:bg-red-50 hover:text-red-600">
+            <Trash2 className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+    );
+  }
   return (
-    <div className="flex items-center gap-1 justify-end">
+    <div className="flex items-center gap-1.5 justify-end">
       {onEdit && (
-        <button
-          onClick={onEdit}
-          title="संपादित करा"
-          className="p-1.5 rounded-lg text-ink-500 hover:bg-brand-50 hover:text-brand-700"
-        >
-          <Pencil className="h-4 w-4" />
+        <button onClick={onEdit} className="btn-edit">
+          <Pencil className="h-3.5 w-3.5" /> {editLabel}
         </button>
       )}
       {onDelete && (
-        <button
-          onClick={onDelete}
-          title="काढा"
-          className="p-1.5 rounded-lg text-ink-500 hover:bg-red-50 hover:text-red-600"
-        >
-          <Trash2 className="h-4 w-4" />
+        <button onClick={onDelete} className="btn-del">
+          <Trash2 className="h-3.5 w-3.5" /> {delLabel}
         </button>
       )}
+    </div>
+  );
+}
+
+/* ------------------------------- Pager --------------------------------- */
+export function Pager({
+  page,
+  pages,
+  onPage,
+  total,
+  tag,
+}: {
+  page: number;
+  pages: number;
+  onPage: (p: number) => void;
+  total?: number;
+  tag?: string;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3 mt-3 text-[12.5px] text-ink-500">
+      <span>
+        {total != null ? `एकूण ${toDeva(total)} नोंदी` : ""} {tag && <span className="font-mono text-ink-400">({tag})</span>}
+      </span>
+      <div className="flex items-center gap-1.5">
+        <button className="btn-edit" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+          मागील
+        </button>
+        <span className="px-2">पान {toDeva(page)} / {toDeva(pages)}</span>
+        <button className="btn-edit" disabled={page >= pages} onClick={() => onPage(page + 1)}>
+          पुढील
+        </button>
+      </div>
     </div>
   );
 }

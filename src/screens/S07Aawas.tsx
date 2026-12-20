@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Home, Users2, CheckCircle2, Layers } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { CrudTable, type Col } from "../components/CrudTable";
 import { StatCard, Badge, toDeva } from "../components/ui";
 import { useSlice, updateSlice } from "../lib/store";
@@ -64,7 +64,7 @@ export function S07Aawas() {
 
   return (
     <div>
-      <ScreenHeader icon={nav.icon} num={nav.num} title="योजना — आवास योजना" />
+      <ModuleHeader icon={nav.icon} num="७" title="योजना — आवास योजना" titleEn="Aawas Yojana" subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · घरकुल योजना लाभार्थी नोंदवही" />
 
       {/* Scheme chips */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">

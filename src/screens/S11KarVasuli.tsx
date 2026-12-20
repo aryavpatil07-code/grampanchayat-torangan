@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ReceiptIndianRupee, Wallet, Percent, TrendingUp, Plus, Pencil, Trash2 } from "lucide-react";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ModuleHeader } from "../components/ScreenHeader";
 import { StatCard, Badge, Modal, FormFields, useConfirm, SectionTitle, RowActions, toDeva } from "../components/ui";
 import { ExcelBar } from "../components/ExcelBar";
 import { rupeesDeva } from "../lib/format";
@@ -44,10 +44,12 @@ export function S11KarVasuli() {
 
   return (
     <div>
-      <ScreenHeader
+      <ModuleHeader
         icon={nav.icon}
-        num={nav.num}
+        num="११"
         title="ग्रामपंचायत कर वसुली"
+        titleEn="Kar Vasuli"
+        subtitle="ग्रामपंचायत तोरंगण (त्र्यंबक) · घरपट्टी, पाणीपट्टी व इतर कर वसुली"
         actions={
           <button
             onClick={() => setPenalty((p) => !p)}
