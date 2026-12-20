@@ -1,0 +1,80 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/500.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink-900 font-sans;
+    font-feature-settings: "tnum" 0;
+  }
+  ::selection {
+    background: #bbe6c9;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-xl2 shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap select-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 px-3.5 py-2 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-ink-700 border border-line hover:bg-brand-50 hover:text-brand-700 px-3 py-2;
+  }
+  .btn-soft {
+    @apply btn bg-brand-50 text-brand-700 hover:bg-brand-100 px-3 py-2;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-200 focus:border-brand-400 transition;
+  }
+  .label {
+    @apply block text-[13px] font-medium text-ink-700 mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium;
+  }
+  .th {
+    @apply text-left text-[12px] font-semibold text-ink-500 uppercase tracking-wide px-3 py-2.5 border-b border-line bg-brand-50/40;
+  }
+  .td {
+    @apply px-3 py-2.5 text-sm text-ink-700 border-b border-line align-middle;
+  }
+  .table-wrap {
+    @apply w-full overflow-x-auto;
+  }
+}
+
+/* Tabular numbers for stat figures */
+.tnum {
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* subtle scrollbars */
+*::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cfdcd4;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
