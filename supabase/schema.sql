@@ -134,6 +134,14 @@ revoke execute on function public.my_village_hex() from public, anon;
 grant execute on function public.my_village() to authenticated;
 grant execute on function public.my_village_hex() to authenticated;
 
+-- 10. Defence in depth: no table access for logged-out visitors, and
+--     officers cannot edit the audit trail or anyone's profile directly.
+revoke all on public.profiles, public.village_data, public.uploads, public.audit_log from anon;
+revoke all on sequence public.audit_log_id_seq from anon;
+revoke insert, update, delete on public.audit_log from authenticated;
+revoke insert, update, delete on public.profiles from authenticated;
+revoke update, delete on public.uploads from authenticated;
+
 -- =====================================================================
 -- ADD AN OFFICER (repeat for each person):
 --   a) Dashboard → Authentication → Users → "Add user" → enter email +
