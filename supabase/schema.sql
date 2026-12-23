@@ -127,6 +127,13 @@ returns timestamptz language sql security definer set search_path = public as $$
 $$;
 grant execute on function public.ping() to anon, authenticated;
 
+-- 9. Lock down helper functions (Supabase security advisor) ------------
+revoke execute on function public.log_village_data() from public, anon, authenticated;
+revoke execute on function public.my_village() from public, anon;
+revoke execute on function public.my_village_hex() from public, anon;
+grant execute on function public.my_village() to authenticated;
+grant execute on function public.my_village_hex() to authenticated;
+
 -- =====================================================================
 -- ADD AN OFFICER (repeat for each person):
 --   a) Dashboard → Authentication → Users → "Add user" → enter email +
