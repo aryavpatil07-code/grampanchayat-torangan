@@ -1,5 +1,5 @@
 // Seed data transcribed from the Figma prototype (Grampanchayat Torangan).
-// All data lives in the browser (localStorage) — no backend, no secrets.
+// Used as the starting template for any section not yet saved in the database.
 
 export const VILLAGES = ["तोरंगण", "मेटकवरा", "हेडपाडा"] as const;
 

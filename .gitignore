@@ -28,4 +28,5 @@ pnpm-debug.log*
 # env & secrets (none used, but never commit any)
 .env
 .env.*
+!.env.example
 .vercel

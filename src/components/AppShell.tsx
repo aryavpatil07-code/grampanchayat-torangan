@@ -1,7 +1,8 @@
 import { useRef } from "react";
-import { Landmark, LogOut, MapPin, RotateCcw } from "lucide-react";
+import { Landmark, LogOut, MapPin, RotateCcw, Cloud, CloudOff, Loader2, Check } from "lucide-react";
 import { NAV } from "../lib/nav";
-import { resetAll } from "../lib/store";
+import { resetAll, useSaveStatus } from "../lib/store";
+import { isCloud } from "../lib/supabase";
 import { useConfirm } from "./ui";
 
 export function AppShell({
@@ -48,7 +49,8 @@ export function AppShell({
               <div className="h-9 w-9 rounded-full bg-brand-100 text-brand-700 grid place-items-center font-semibold shrink-0">
                 {official.trim()[0] || "अ"}
               </div>
-              <button
+              {isCloud && <SaveIndicator />}
+              {!isCloud && <button
                 onClick={() =>
                   confirm("सर्व माहिती मूळ नमुना डेटावर पुन्हा सेट करायची? तुमचे बदल काढले जातील.", resetAll)
                 }
@@ -56,7 +58,7 @@ export function AppShell({
                 title="डेटा रीसेट करा"
               >
                 <RotateCcw className="h-4 w-4" />
-              </button>
+              </button>}
               <button onClick={onLogout} className="btn-ghost !px-2.5 !py-2" title="बाहेर पडा">
                 <LogOut className="h-4 w-4" />
               </button>
@@ -94,5 +96,34 @@ export function AppShell({
       <main className="p-4 lg:p-6 max-w-[1280px] mx-auto">{children}</main>
       {node}
     </div>
+  );
+}
+
+/** Small "saved to database" status pill (cloud mode only). */
+function SaveIndicator() {
+  const { status, error } = useSaveStatus();
+  const base = "hidden sm:inline-flex items-center gap-1.5 text-[12px] rounded-lg px-2.5 py-1.5 border";
+  if (status === "error")
+    return (
+      <span className={`${base} border-red-200 bg-red-50 text-red-700`} title={error}>
+        <CloudOff className="h-3.5 w-3.5" /> जतन झाले नाही
+      </span>
+    );
+  if (status === "saving" || status === "loading")
+    return (
+      <span className={`${base} border-line bg-canvas text-ink-500`}>
+        <Loader2 className="h-3.5 w-3.5 animate-spin" /> जतन करत आहे…
+      </span>
+    );
+  if (status === "saved")
+    return (
+      <span className={`${base} border-brand-100 bg-brand-50 text-brand-700`}>
+        <Check className="h-3.5 w-3.5" /> डेटाबेसमध्ये जतन
+      </span>
+    );
+  return (
+    <span className={`${base} border-line bg-canvas text-ink-500`}>
+      <Cloud className="h-3.5 w-3.5" /> ऑनलाइन
+    </span>
   );
 }

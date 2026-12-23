@@ -1,6 +1,8 @@
 import React, { useRef, useState } from "react";
 import { FileUp, FileDown, FileSpreadsheet, CheckCircle2 } from "lucide-react";
 import { readWorkbook, exportRows, exportTemplate, type Row } from "../lib/excel";
+import { archiveUpload } from "../lib/supabase";
+import { currentVillage } from "../lib/store";
 
 export type ColMap = { key: string; header: string };
 
@@ -49,6 +51,9 @@ export function ExcelBar({
       });
       onImport(mapped);
       flash(`${mapped.length} नोंदी आयात झाल्या`);
+      // keep the original file in the database storage (cloud mode only, never blocks)
+      const v = currentVillage();
+      if (v) void archiveUpload(file, v, fileBase, mapped.length);
     } catch (e) {
       flash("फाइल वाचता आली नाही");
     }
